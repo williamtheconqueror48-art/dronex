@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-panel: #0a0a0a;
+  --color-panel2: #111111;
+  --color-ink: #f4f1ea;
+  --color-muted: #8a8781;
+  --color-accent: #c1121f;
+  --color-amber: #e8a33d;
+  --color-ok: #3fa66a;
+  --color-line: #262626;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: #000000;
+  color: #f4f1ea;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-mono);
+}
+
+/* Leaflet dark overrides — keep the map instrument-like, OSM tiles only. */
+.leaflet-container {
+  background: #050505;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.85) !important;
+  color: #8a8781 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #8a8781 !important;
+}
+.leaflet-control-zoom a {
+  background: #0a0a0a !important;
+  color: #f4f1ea !important;
+  border-color: #262626 !important;
+}
+.leaflet-popup-content-wrapper {
+  background: #0a0a0a;
+  color: #f4f1ea;
+  border: 1px solid #262626;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.leaflet-popup-tip {
+  background: #0a0a0a;
+  border: 1px solid #262626;
+}
+.leaflet-tooltip {
+  background: #0a0a0a;
+  color: #f4f1ea;
+  border: 1px solid #262626;
+  border-radius: 2px;
+  box-shadow: none;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+}

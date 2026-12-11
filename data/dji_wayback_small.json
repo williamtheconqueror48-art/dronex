@@ -1,0 +1,51 @@
+{
+ "dji-air-2s": {
+  "Takeoff Weight": "595 g",
+  "Max Flight Time (no wind)": "31 minutes",
+  "Max Hovering Time (no wind)": "30 minutes",
+  "Max Flight Distance (no wind)": "18.5 km",
+  "Hovering Accuracy Range": "Vertical: \u00b1 0.1 m (with vision positioning) \u00b1 0.5 m (with GPS positioning) Horizontal: \u00b1 0.1 m (with vision positioning) \u00b1 1.5 m (with GPS positioning)",
+  "Max Transmission Distance": "12 km (FCC), 8 km (CE) 8 km (SRRC), 8 km (MIC)"
+ },
+ "dji-inspire-2": {
+  "Max Takeoff Weight": "9.37lbs (4250 g)",
+  "GPS Hovering Accuracy": "Vertical: \u00b11.64 feet (0.5 m) or \u00b10.33 feet (0.1 m, Downward Vision System enabled) Horizontal: \u00b14.92 feet (1.5 m) or \u00b10.98 feet (0.3 m, Downward Vision System enabled)",
+  "Max Flight Time": "Approx. 27min (with Zenmuse X4S) Approx. 23min (with Zenmuse X7) (Hovering at sea level with no wind.)",
+  "Indoor Hovering": "Enabled by default",
+  "Max Speed": "58 mph or 94 kph(Sport mode)"
+ },
+ "dji-matrice-300-rtk": {
+  "Max Payload": "2.7 kg",
+  "Max Takeoff Weight": "9 kg",
+  "Hovering Accuracy (P-mode with GPS)": "Vertical: \u00b10.1 m (Vision System enabled) \u00b10.5 m (GPS enabled) \u00b10.1 m (RTK enabled) Horizontal: \u00b10.3 m (Vision System enabled) \u00b11.5 m (GPS enabled) \u00b10.1 m (RTK enabled)",
+  "Max Speed": "S mode: 23 m/s P mode\uff1a17 m/s",
+  "Max Flight Time": "55 min"
+ },
+ "dji-mavic-3": {
+  "Takeoff Weight": "Mavic 3: 895 g Mavic 3 Cine: 899 g",
+  "Max Flight Time (no wind)": "46 minutes",
+  "Max Hovering Time (no wind)": "40 minutes",
+  "Max Flight Distance": "30 km",
+  "Hovering Accuracy Range": "Vertical: \u00b10.1 m (with Vision Positioning); \u00b10.5 m (with GNSS Positioning) Horizontal: \u00b10.3 m (with Vision Positioning); \u00b10.5 m (with High-Precision Positioning System)",
+  "Max Transmission Distance (unobstructed, free of interference and aligned with controller)": "2.400-2.4835 GHz; 5.725-5.850 GHz FCC: 15 km CE: 12 km SRRC: 8 km MIC: 8 km"
+ },
+ "dji-mavic-air-2": {
+  "Max Flight Time (without wind)": "34 minutes",
+  "Max Flight Distance": "18.5 km",
+  "Hovering Accuracy Range": "Vertical: \u00b10.1 m (with vision positioning) \u00b10.5 m (with GPS positioning) Horizontal: \u00b10.1 m (with vision positioning) \u00b11.5 m (with GPS positioning)",
+  "Max Transmission Distance": "10 km (FCC), 6 km (CE), 6 km (SRRC), 6 km (MIC)"
+ },
+ "dji-mini-2": {
+  "Takeoff Weight [1]": "< 249 g",
+  "Max Speed (near sea level, no wind)": "16 m/s (S Mode) 10 m/s (N Mode) 6 m/s (C Mode)",
+  "Max Flight Time": "31 mins (measured while flying at 4.7 m/s in windless conditions)",
+  "Hovering Accuracy Range": "Vertical: \u00b10.1 m (with Vision Positioning), \u00b10.5 m (with GPS Positioning) Horizontal: \u00b10.3 m (with Vision Positioning), \u00b11.5 m (with GPS Positioning)",
+  "Max Transmission Distance (unobstructed, free of interference) [3]": "10 km (FCC) 6 km (CE) 6 km (SRRC) 6 km (MIC)"
+ },
+ "dji-mini-3-pro": {},
+ "dji-phantom-4-pro-v2": {
+  "Max Speed": "S-mode: 45 mph (72 kph) A-mode: 36 mph (58 kph) P-mode: 31 mph (50 kph)",
+  "Max Flight Time": "Approx. 30 minutes",
+  "Max Transmission Distance": "2.400-2.483 GHz, 5.725-5.850 GHz (Unobstructed, free of interference) FCC: 10000 m CE: 6000 m SRRC: 6000 m MIC: 6000 m"
+ }
+}

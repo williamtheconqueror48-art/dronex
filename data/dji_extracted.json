@@ -1,0 +1,110 @@
+{
+ "dji-air-3": {
+  "flight_time": "Max Flight Time\n46 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n10 m/s",
+  "flight_dist": "Max Flight Distance\n32 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-air-3s": {
+  "flight_time": "Max Flight Time\n45 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n10 m/s",
+  "flight_dist": "Max Flight Distance\n32 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-avata-2": {
+  "flight_time": null,
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n\u200c6 m/s",
+  "flight_dist": "Max Flight Distance\n13 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-inspire-3": {
+  "flight_time": null,
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Horizontal Speed\n94 km/h",
+  "flight_dist": null,
+  "payload": null,
+  "mtow": null
+ },
+ "dji-matrice-30t": {
+  "flight_time": null,
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": null,
+  "flight_dist": null,
+  "payload": null,
+  "mtow": "Max Takeoff Weight\n4069 g"
+ },
+ "dji-matrice-350-rtk": {
+  "flight_time": "Max Flight Time\n55 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n6 m/s",
+  "flight_dist": null,
+  "payload": null,
+  "mtow": "Max Takeoff Weight\n9.2 kg"
+ },
+ "dji-mavic-2-pro": {
+  "flight_time": "Max Flight Time (no wind)\n31",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n5 m/s",
+  "flight_dist": null,
+  "payload": null,
+  "mtow": null
+ },
+ "dji-mavic-3-classic": {
+  "flight_time": "Max Flight Time\n46 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n8 m/s",
+  "flight_dist": "Max Flight Distance\n30 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-mavic-3-enterprise": {
+  "flight_time": "Max Flight Time (no wind)\n45",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n6 m/s",
+  "flight_dist": "Max Flight Distance\n32 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-mavic-3-pro": {
+  "flight_time": "Max Flight Time\n43 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n8 m/s",
+  "flight_dist": "Max Flight Distance\n28 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-mini-3": {
+  "flight_time": "Max Flight Time\n38 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n5 m/s",
+  "flight_dist": "Max Flight Distance\n18 km",
+  "payload": null,
+  "mtow": null
+ },
+ "dji-mini-4-pro": {
+  "flight_time": "Max Flight Time\n34 min",
+  "tx_fcc": null,
+  "tx_free": null,
+  "speed": "Max Ascent Speed\n5 m/s",
+  "flight_dist": "Max Flight Distance\n18 km",
+  "payload": null,
+  "mtow": null
+ }
+}
