@@ -15,17 +15,17 @@ function ModelRow({ model, onPick }: { model: DroneModel; onPick: (m: DroneModel
         </p>
         <button className={btnCls} onClick={() => onPick(model)}>SELECT</button>
       </div>
-      <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
+      <p className="mt-1 font-mono text-[12px] text-[#8A8781]">
         {model.manufacturer} · {model.country_of_origin}
       </p>
-      <p className="mt-1 font-mono text-[11px]">
+      <p className="mt-1 font-mono text-[12px]">
         RANGE {model.max_range_km != null ? `${model.max_range_km} km` : "—"} · FLIGHT{" "}
         {model.max_flight_time_min != null ? `${model.max_flight_time_min} min` : "—"} · SPEED{" "}
         {model.max_speed_kmh != null ? `${model.max_speed_kmh} km/h` : "—"} · LINK{" "}
         {model.control_link_km != null ? `${model.control_link_km} km` : "—"} · PAYLOAD{" "}
         {model.payload_kg != null ? `${model.payload_kg} kg` : "—"}
       </p>
-      <p className="mt-1 font-mono text-[10px] text-[#8A8781]">
+      <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
         SOURCE {model.source_dataset} ·{" "}
         <a className="underline" href={model.source_url} target="_blank" rel="noreferrer">
           {model.source_url}
@@ -153,10 +153,10 @@ export default function IdentificationPanel({
 
           {/* Known-model quick path */}
           <div className="border border-[#C1121F] bg-[#C1121F]/5 p-2">
-            <p className="font-mono text-[11px] font-bold tracking-wider text-[#F4F1EA]">
+            <p className="font-mono text-[12px] font-bold tracking-wider text-[#F4F1EA]">
               I ALREADY KNOW THE MODEL — SKIP IDENTIFICATION
             </p>
-            <p className="mt-0.5 font-mono text-[11px] text-[#8A8781]">
+            <p className="mt-0.5 font-mono text-[12px] text-[#8A8781]">
               Search the local DB below and select, or enter it manually — the console jumps straight
               to the radius map (step 07).
             </p>
@@ -164,7 +164,7 @@ export default function IdentificationPanel({
 
           {/* Local DB search — primary route */}
           <div>
-            <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+            <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
               SEARCH LOCAL SPEC DB (PRIMARY)
             </p>
             <div className="mt-1 flex gap-2">
@@ -177,7 +177,7 @@ export default function IdentificationPanel({
               />
               <button className={btnRedCls} onClick={search}>SEARCH</button>
             </div>
-            <p className="mt-1 font-mono text-[10px] text-[#8A8781]">STATUS {apiStatus}</p>
+            <p className="mt-1 font-mono text-[11px] text-[#8A8781]">STATUS {apiStatus}</p>
             {searched && results.length === 0 && (
               <EmptyNote>
                 No match in the local spec DB (data/drone_models.json, 3-model stub v1). Either the
@@ -194,7 +194,7 @@ export default function IdentificationPanel({
 
           {/* Manual entry */}
           <div className="border-t border-[#262626] pt-3">
-            <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">MANUAL MODEL ENTRY</p>
+            <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">MANUAL MODEL ENTRY</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <Field label="MAKE">
                 <input className={inputCls} value={manualMake} onChange={(e) => setManualMake(e.target.value)} placeholder="e.g. DJI" />
@@ -212,17 +212,17 @@ export default function IdentificationPanel({
             <button className={`${btnCls} mt-2`} onClick={() => { manualEntry(); }} disabled={!manualMake.trim() || !manualModel.trim()}>
               USE MANUAL MODEL
             </button>
-            <p className="mt-1 font-mono text-[10px] text-[#8A8781]">
+            <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
               Manual entries are INFERENCE at best and carry no spec source until one is attached.
             </p>
           </div>
 
           {/* Reverse-image search — fallback, not primary */}
           <div className="border-t border-[#262626] pt-3">
-            <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+            <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
               REVERSE-IMAGE SEARCH (FALLBACK ONLY)
             </p>
-            <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#8A8781]">
+            <p className="mt-1 font-mono text-[12px] leading-relaxed text-[#8A8781]">
               The local DB is the primary route. If it has no match, download the crop in step 03 and
               upload it to one of these engines in a new tab. Any match found this way is INFERENCE
               until a spec source confirms it — record the engine and the result URL when you pick a model.
@@ -243,7 +243,7 @@ export default function IdentificationPanel({
                 <ClaimBadge strength={identification.claim_strength} />
                 <span className="text-[#8A8781]">METHOD {identification.method.toUpperCase()} · CONF {(identification.confidence * 100).toFixed(0)}%</span>
               </p>
-              <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
+              <p className="mt-1 font-mono text-[12px] text-[#8A8781]">
                 RANGE {selectedModel.max_range_km != null ? `${selectedModel.max_range_km} km` : "NOT ESTABLISHED — radius map cannot be drawn"} · SOURCE{" "}
                 {identification.source_url ? (
                   <a className="underline" href={identification.source_url} target="_blank" rel="noreferrer">{identification.source_url}</a>

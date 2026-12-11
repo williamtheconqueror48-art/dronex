@@ -7,8 +7,11 @@ a source is listed only if the console actually uses it.
 
 - **YOLOv11x — doguilmak** (MIT licence)
   Source: https://github.com/doguilmak/YOLOv11
-  Weights live under `public/models/` (backend agent's area). The frontend
-  bundles no weights. Runtime: onnxruntime-web (MIT), wired by lib/detect.ts.
+  Weights live under `public/models/` as four INT8 parts. Detection runs
+  on the server (POST /api/detect) via onnxruntime-node (MIT),
+  wired by lib/detect-server.ts. The browser never downloads the model:
+  only the selected keyframe is sent for detection, the video stays on
+  the device, and nothing is stored unless a case is saved.
 
 ## Drone specifications
 

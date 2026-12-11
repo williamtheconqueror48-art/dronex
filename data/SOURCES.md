@@ -8,7 +8,8 @@ a source is listed only if the console actually uses it.
 - **YOLOv11x — doguilmak** (MIT licence)
   Source: https://github.com/doguilmak/YOLOv11
   Weights live under `public/models/` (backend agent's area). The frontend
-  bundles no weights. Runtime: onnxruntime-web (MIT), wired by lib/detect.ts.
+  bundles no weights. Runtime: onnxruntime-node (MIT), server-side via
+  POST /api/detect (lib/detect-server.ts).
 
 ## Drone specifications
 

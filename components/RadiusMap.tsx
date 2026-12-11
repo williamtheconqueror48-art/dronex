@@ -37,7 +37,7 @@ export default function RadiusMap({
           guesses a location.
         </EmptyNote>
         {flightLog && flightLog.path.length > 0 && (
-          <p className="mt-2 font-mono text-[11px] text-[#E8A33D]">
+          <p className="mt-2 font-mono text-[12px] text-[#E8A33D]">
             ! A flight log is loaded ({flightLog.recordCount} records) but no capture location is set —
             the log path is plotted once a capture point exists.
           </p>
@@ -86,7 +86,7 @@ export default function RadiusMap({
               {computed.returnKm!.toFixed(1)} km (dashed amber, R/2)
             </span>
           </div>
-          <p className="font-mono text-[11px] leading-relaxed text-[#8A8781]">
+          <p className="font-mono text-[12px] leading-relaxed text-[#8A8781]">
             ORIGIN AREA (BOUND, NOT A PINPOINT): the launch point lies somewhere inside the red
             circle if the drone flew one way, inside the amber circle if it had to return. The circles
             bound the origin — they do not locate it. A flight path needs a flight-log file (step 08);
@@ -102,7 +102,7 @@ export default function RadiusMap({
               onReady={() => setMapReady(true)}
             />
           </div>
-          <p className="font-mono text-[10px] text-[#8A8781]">
+          <p className="font-mono text-[11px] text-[#8A8781]">
             MAP {mapReady ? "READY" : "LOADING…"} · TILES © OPENSTREETMAP CONTRIBUTORS ·{" "}
             {flightLog && flightLog.path.length > 0
               ? `FLIGHT LOG PLOTTED: ${flightLog.recordCount} RECORDS, HOME ${flightLog.home ? `${flightLog.home.lat.toFixed(5)}, ${flightLog.home.lon.toFixed(5)}` : "—"}`

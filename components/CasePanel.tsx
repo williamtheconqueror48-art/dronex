@@ -15,9 +15,9 @@ export interface ConfidenceSummary {
 function ConfidenceRow({ name, s }: { name: string; s: ConfidenceSummary[keyof ConfidenceSummary] }) {
   return (
     <div className="flex items-center justify-between gap-2 border border-[#262626] px-2 py-1.5">
-      <span className="font-mono text-[11px] tracking-wider text-[#8A8781]">{name}</span>
+      <span className="font-mono text-[12px] tracking-wider text-[#8A8781]">{name}</span>
       <span className="flex items-center gap-2">
-        <span className="font-mono text-[11px]">{s.label}</span>
+        <span className="font-mono text-[12px]">{s.label}</span>
         <ClaimBadge strength={s.strength} />
       </span>
     </div>
@@ -95,7 +95,7 @@ export default function CasePanel({
   return (
     <Panel title="10 // CASE — SAVE / LIST / EXPORT">
       <div className="space-y-2">
-        <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+        <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
           PER-STEP CONFIDENCE — WHAT IS SOLID, WHAT IS NOT
         </p>
         <ConfidenceRow name="DETECTION" s={summary.detection} />
@@ -105,7 +105,7 @@ export default function CasePanel({
       </div>
 
       <div className="mt-4 border-t border-[#262626] pt-3">
-        <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">SAVE CURRENT WORK AS A CASE</p>
+        <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">SAVE CURRENT WORK AS A CASE</p>
         <div className="mt-2 grid gap-2">
           <Field label="CASE TITLE">
             <input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Rajatal quadcopter — 25 Dec 2022" />
@@ -115,14 +115,14 @@ export default function CasePanel({
           </Field>
         </div>
         <button className={`${btnRedCls} mt-2`} onClick={save}>SAVE CASE</button>
-        {saved && <p className="mt-1 font-mono text-[11px] text-[#3FA66A]">{saved}</p>}
+        {saved && <p className="mt-1 font-mono text-[12px] text-[#3FA66A]">{saved}</p>}
       </div>
 
       <div className="mt-4 border-t border-[#262626] pt-3">
-        <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+        <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
           SAVED CASES — {cases.length}
         </p>
-        <p className="mt-0.5 font-mono text-[10px] text-[#8A8781]">STATUS {apiStatus}</p>
+        <p className="mt-0.5 font-mono text-[11px] text-[#8A8781]">STATUS {apiStatus}</p>
         {cases.length === 0 && (
           <p className="mt-2"><EmptyNote>No cases saved yet.</EmptyNote></p>
         )}
@@ -133,7 +133,7 @@ export default function CasePanel({
                 <p className="font-mono text-xs font-bold">{c.title}</p>
                 <Mono dim>{c.created_at.slice(0, 10)}</Mono>
               </div>
-              <p className="mt-0.5 font-mono text-[11px] text-[#8A8781]">
+              <p className="mt-0.5 font-mono text-[12px] text-[#8A8781]">
                 {c.detections.length} detection(s) · {c.identifications.length} identification(s) ·{" "}
                 {c.geolocation?.latitude != null ? "geo set" : "geo NOT ESTABLISHED"} ·{" "}
                 {c.radius ? `radius ${c.radius.one_way_km} km` : "no radius"}

@@ -2,7 +2,7 @@
 //
 // The REAL implementations now live in lib/ (backend agent) and the UI
 // wires to them directly:
-//   detectDrones    -> lib/detection.ts   (YOLOv11x via onnxruntime-web)
+//   detection       -> POST /api/detect    (YOLOv11x via onnxruntime-node, server-side)
 //   extractKeyframes-> lib/keyframes.ts   (ffmpeg.wasm, scene-change first)
 //   originRadius    -> lib/radius.ts      (range, or speed x endurance)
 //   lookupModel     -> lib/specs.ts      (data/drone_models.json)

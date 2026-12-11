@@ -66,7 +66,7 @@ export function KeyframeStrip({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={k.blobUrl} alt={`Keyframe ${k.index} at ${k.timestamp_s}s`} className="h-20 w-36 object-cover" />
-            <span className="block px-1.5 py-1 font-mono text-[10px] text-[#8A8781]">
+            <span className="block px-1.5 py-1 font-mono text-[11px] text-[#8A8781]">
               #{k.index} · {k.timestamp_s.toFixed(2)}s · {k.width}x{k.height}
             </span>
           </button>
@@ -182,7 +182,7 @@ export default function DetectionPanel({
                   }}
                   title={`${d.verdict} — conf ${d.confidence.toFixed(2)}`}
                 >
-                  <span className="absolute -top-5 left-0 whitespace-nowrap bg-black px-1 font-mono text-[10px] text-[#F4F1EA]">
+                  <span className="absolute -top-5 left-0 whitespace-nowrap bg-black px-1 font-mono text-[11px] text-[#F4F1EA]">
                     {d.verdict.toUpperCase()} {d.confidence > 0 ? `· ${(d.confidence * 100).toFixed(0)}%` : "· MANUAL"}
                   </span>
                 </button>
@@ -194,21 +194,22 @@ export default function DetectionPanel({
                 />
               )}
             </div>
-            <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
+            <p className="mt-1 font-mono text-[12px] text-[#8A8781]">
               KEYFRAME #{keyframe.index} · {keyframe.timestamp_s.toFixed(2)}s · {keyframe.width}x{keyframe.height}
               {" — "}drag on the image to draw a box manually. Click a box to select it.
             </p>
-            <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
-              DETECTOR lib/detection.ts — YOLOv11x, single class &ldquo;drone&rdquo;, threshold 0.30.
-              Weights load from /models/dronex-yolov11x-int8.onnx.part00..part03 at runtime and are reassembled in the browser.
+            <p className="mt-1 font-mono text-[12px] text-[#8A8781]">
+              DETECTOR POST /api/detect — YOLOv11x, single class &ldquo;drone&rdquo;, threshold 0.30,
+              runs on the DRONEX server. Only the selected keyframe is sent for detection; the
+              video stays on this device and nothing is stored unless you save a case.
             </p>
             {detectionError && (
-              <p className="mt-1 font-mono text-[11px] text-[#E8A33D]">! {detectionError}</p>
+              <p className="mt-1 font-mono text-[12px] text-[#E8A33D]">! {detectionError}</p>
             )}
           </div>
 
           <div className="space-y-2">
-            <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+            <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
               DETECTIONS ON THIS FRAME — {detections.length}
             </p>
             {detections.length === 0 && (
@@ -221,21 +222,21 @@ export default function DetectionPanel({
               >
                 <div className="flex items-center justify-between">
                   <Mono>{d.id.slice(0, 18)}</Mono>
-                  <button className="font-mono text-[10px] text-[#8A8781] hover:text-[#C1121F]" onClick={() => removeDetection(d.id)}>
+                  <button className="font-mono text-[11px] text-[#8A8781] hover:text-[#C1121F]" onClick={() => removeDetection(d.id)}>
                     REMOVE
                   </button>
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
+                <p className="mt-1 font-mono text-[12px] text-[#8A8781]">
                   CONF {d.confidence > 0 ? `${(d.confidence * 100).toFixed(0)}%` : "— (manual box, no model score)"}
                   {" · "}BOX x={d.bbox.x.toFixed(2)} y={d.bbox.y.toFixed(2)} w={d.bbox.w.toFixed(2)} h={d.bbox.h.toFixed(2)}
                 </p>
-                <p className="mt-1 font-mono text-[10px] tracking-wider text-[#8A8781]">VERDICT — FALSE-POSITIVE PATH</p>
+                <p className="mt-1 font-mono text-[11px] tracking-wider text-[#8A8781]">VERDICT — FALSE-POSITIVE PATH</p>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {VERDICTS.map((v) => (
                     <button
                       key={v}
                       onClick={() => setVerdict(d.id, v)}
-                      className={`border px-2 py-1 font-mono text-[10px] ${
+                      className={`border px-2 py-1 font-mono text-[11px] ${
                         d.verdict === v
                           ? "border-[#C1121F] bg-[#C1121F] text-white"
                           : "border-[#262626] text-[#8A8781] hover:border-[#8A8781]"
@@ -310,16 +311,16 @@ function CropZoom({ keyframe, detection }: { keyframe: Keyframe; detection: Dete
   return (
     <div className="mt-3 border border-[#262626] bg-black p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+        <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
           CROP / ZOOM — {detection.id.slice(0, 18)} · VERDICT {detection.verdict.toUpperCase()}
         </p>
         <div className="flex items-center gap-2">
-          <label className="font-mono text-[11px] text-[#8A8781]">
+          <label className="font-mono text-[12px] text-[#8A8781]">
             ZOOM{" "}
             <select
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
-              className="border border-[#262626] bg-black px-1 py-0.5 font-mono text-[11px] text-[#F4F1EA]"
+              className="border border-[#262626] bg-black px-1 py-0.5 font-mono text-[12px] text-[#F4F1EA]"
             >
               {[1, 2, 3, 4].map((z) => (
                 <option key={z} value={z}>{z}x</option>
@@ -343,7 +344,7 @@ function CropZoom({ keyframe, detection }: { keyframe: Keyframe; detection: Dete
           <Mono dim>Rendering crop…</Mono>
         )}
       </div>
-      <p className="mt-1 font-mono text-[10px] text-[#8A8781]">
+      <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
         Nearest-neighbour enlargement only — zoom adds no detail that was not in the frame. Use the
         downloaded crop for reverse-image search (step 04 fallback).
       </p>

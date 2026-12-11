@@ -103,7 +103,7 @@ export default function UploadPanel({ onVideo }: { onVideo: (meta: VideoMeta | n
         }`}
       >
         <p className="text-[#F4F1EA]">DROP VIDEO HERE — OR CLICK TO SELECT</p>
-        <p className="mt-1 text-[11px]">Any format the browser accepts, any resolution. File never leaves this machine until you save a case.</p>
+        <p className="mt-1 text-[12px]">Any format the browser accepts, any resolution. The video stays on this device; only the keyframe you run detection on is sent to the DRONEX server, and nothing is stored unless you save a case.</p>
         <input
           ref={inputRef}
           type="file"
@@ -116,7 +116,7 @@ export default function UploadPanel({ onVideo }: { onVideo: (meta: VideoMeta | n
         />
       </div>
 
-      {error && <p className="mt-2 font-mono text-[11px] text-[#E8A33D]">! {error}</p>}
+      {error && <p className="mt-2 font-mono text-[12px] text-[#E8A33D]">! {error}</p>}
 
       {meta && (
         <div className="mt-3 space-y-2">
@@ -128,7 +128,7 @@ export default function UploadPanel({ onVideo }: { onVideo: (meta: VideoMeta | n
             <span><span className="text-[#8A8781]">TYPE </span>{meta.file.type || "unknown"}</span>
           </div>
           <div>
-            <div className="flex items-baseline justify-between font-mono text-[11px]">
+            <div className="flex items-baseline justify-between font-mono text-[12px]">
               <span className="tracking-wider text-[#8A8781]">INPUT QUALITY SCORE</span>
               <span className={meta.qualityScore >= 80 ? "text-[#3FA66A]" : meta.qualityScore >= 55 ? "text-[#E8A33D]" : "text-[#C1121F]"}>
                 {meta.qualityScore}/100
@@ -140,8 +140,8 @@ export default function UploadPanel({ onVideo }: { onVideo: (meta: VideoMeta | n
                 style={{ width: `${meta.qualityScore}%` }}
               />
             </div>
-            <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#8A8781]">{meta.qualityNote}</p>
-            <p className="mt-1 font-mono text-[10px] text-[#8A8781]/70">
+            <p className="mt-1 font-mono text-[12px] leading-relaxed text-[#8A8781]">{meta.qualityNote}</p>
+            <p className="mt-1 font-mono text-[11px] text-[#8A8781]/70">
               Heuristic only: resolution tier + bitrate proxy + duration. It is not a measurement of the drone in frame.
             </p>
           </div>

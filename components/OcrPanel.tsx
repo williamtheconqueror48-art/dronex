@@ -47,7 +47,7 @@ export default function OcrPanel({ keyframe }: { keyframe: Keyframe | null }) {
           {result && result.text !== "" && (
             <div>
               <div className="flex items-center gap-2">
-                <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">
+                <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">
                   EXTRACTED TEXT · CONF {(result.confidence * 100).toFixed(0)}%
                 </p>
                 <ClaimBadge strength="INFERENCE" />
@@ -55,7 +55,7 @@ export default function OcrPanel({ keyframe }: { keyframe: Keyframe | null }) {
               <pre className="mt-1 whitespace-pre-wrap border border-[#262626] bg-black p-2 font-mono text-xs text-[#F4F1EA]">
                 {result.text}
               </pre>
-              <p className="mt-1 font-mono text-[10px] text-[#8A8781]">
+              <p className="mt-1 font-mono text-[11px] text-[#8A8781]">
                 OCR output is INFERENCE at best — a machine reading of pixels, not a verified
                 transcript. Confirm any registration number or marking against the enlarged crop
                 before relying on it.

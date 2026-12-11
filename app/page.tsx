@@ -11,7 +11,7 @@ import type {
   Keyframe,
   RadiusAnalysis,
 } from "@/lib/types";
-import { detectDrones } from "@/lib/detection";
+import { detectDronesRemote } from "@/lib/detect-client";
 import { emptyGeolocation } from "@/lib/geolocate";
 import { extractKeyframes } from "@/lib/keyframes";
 import { originRadius } from "@/lib/radius";
@@ -94,9 +94,10 @@ export default function ConsolePage() {
     setDetecting(true);
     setDetectionError(null);
     try {
-      // Real detector: lib/detection.ts (YOLOv11x via onnxruntime-web).
-      // Throws a plain-English error when the model file is absent.
-      const found = await detectDrones(kf.blobUrl, {
+      // Detector runs on the server (POST /api/detect, YOLOv11x via
+      // onnxruntime-node). Only this keyframe is sent; the video stays
+      // on the device and nothing is stored unless a case is saved.
+      const found = await detectDronesRemote(kf.blobUrl, {
         keyframeIndex: kf.index,
         timestampS: kf.timestamp_s,
       });
@@ -206,10 +207,10 @@ export default function ConsolePage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border border-[#262626] bg-[#0A0A0A] px-3 py-2">
-        <p className="font-mono text-[11px] text-[#8A8781]">
+        <p className="font-mono text-[12px] text-[#8A8781]">
           BACKEND <span className="text-[#F4F1EA]">{health}</span>
         </p>
-        <p className="font-mono text-[11px] text-[#8A8781]">
+        <p className="font-mono text-[12px] text-[#8A8781]">
           VIDEO {video ? <span className="text-[#F4F1EA]">{video.file.name}</span> : "—"} · KEYFRAMES{" "}
           {keyframes.length} · DETECTIONS {detections.length} · MODEL{" "}
           {model ? <span className="text-[#F4F1EA]">{model.make} {model.model}</span> : "—"}
@@ -280,15 +281,15 @@ export default function ConsolePage() {
           <CasePanel summary={summary} buildCase={buildCase} onOpenCase={openCase} />
           <SourcesPanel />
           <div className="border border-[#262626] bg-[#0A0A0A] p-3">
-            <p className="font-mono text-[11px] tracking-wider text-[#8A8781]">WORKFLOW REMINDERS</p>
-            <ul className="mt-2 list-none space-y-1 font-mono text-[11px] leading-relaxed text-[#8A8781]">
+            <p className="font-mono text-[12px] tracking-wider text-[#8A8781]">WORKFLOW REMINDERS</p>
+            <ul className="mt-2 list-none space-y-1 font-mono text-[12px] leading-relaxed text-[#8A8781]">
               <li>— Low-res footage lowers every downstream confidence. Say so in the case notes.</li>
               <li>— A bird or aircraft verdict ends the pipeline for that box. That is the point.</li>
               <li>— Origin radius is a bound, never a pinpoint. Do not write it up as a location.</li>
               <li>— No flight log, no flight path. The video alone cannot give you one.</li>
               <li>— OCR is INFERENCE at best. Verify markings against the crop.</li>
             </ul>
-            <p className="mt-2 flex items-center gap-2 font-mono text-[11px]">
+            <p className="mt-2 flex items-center gap-2 font-mono text-[12px]">
               <ClaimBadge strength="NOT ESTABLISHED" />
               <span className="text-[#8A8781]">is a valid result. Record it, don&apos;t fill it in.</span>
             </p>

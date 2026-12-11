@@ -19,8 +19,12 @@ and a source; unknown numbers stay `null`, never guessed.
 2. **Keyframes** — ffmpeg.wasm extracts scene-change keyframes in the
    browser (canvas fallback if ffmpeg fails to load). Nothing is uploaded
    to a server for this step.
-3. **Detection** — YOLOv11x (single class: `drone`) runs client-side via
-   onnxruntime-web. Each detection records a normalised bounding box,
+3. **Detection** — YOLOv11x (single class: `drone`) runs server-side via
+   onnxruntime-node (`POST /api/detect`). Only the selected keyframe is
+   sent to the server; the video stays on the device and nothing is
+   stored unless a case is saved. (In-browser WASM inference crashed
+   phone browsers, so detection moved to the server.) Each detection
+   records a normalised bounding box,
    confidence, timestamp, and a verdict (`drone`, `likely_bird`,
    `likely_aircraft`, `not_a_drone`, `unknown`).
 4. **Identification** — a detection is matched to a model in the local
@@ -79,8 +83,8 @@ database checks:
 **The detection model is deployed.** The deployed model is the INT8
 dynamic-quantized ONNX export, split as
 `public/models/dronex-yolov11x-int8.onnx.part00` to `.part03`
-(57,613,531 bytes total, opset 13) and reassembled in the browser before
-the ONNX session is created. It was exported from the public MIT weights
+(57,613,531 bytes total, opset 13) and reassembled on the server before
+the ONNX session is created. The browser never downloads the model. It was exported from the public MIT weights
 release on HuggingFace, `doguilmak/Drone-Detection-YOLOv11x`, after the
 source file's sha256 was verified as
 `8762f0759ddab1cdcf5a39fe95ff8ef676e90d0f4406394ce75ff50bb25aca4a`.

@@ -104,7 +104,7 @@ export default function GeolocationPanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-xs font-bold">{key}</p>
         <span
-          className={`font-mono text-[10px] tracking-wider ${
+          className={`font-mono text-[11px] tracking-wider ${
             routes[key].status === "found"
               ? "text-[#3FA66A]"
               : routes[key].status === "failed"
@@ -117,7 +117,7 @@ export default function GeolocationPanel({
           {routes[key].status.toUpperCase().replace("_", " ")}
         </span>
       </div>
-      <p className="mt-0.5 font-mono text-[11px] leading-relaxed text-[#8A8781]">{routes[key].detail}</p>
+      <p className="mt-0.5 font-mono text-[12px] leading-relaxed text-[#8A8781]">{routes[key].detail}</p>
       <div className="mt-2">{body}</div>
     </div>
   );
@@ -139,7 +139,7 @@ export default function GeolocationPanel({
         )
       }
     >
-      <p className="font-mono text-[11px] leading-relaxed text-[#8A8781]">
+      <p className="font-mono text-[12px] leading-relaxed text-[#8A8781]">
         Three routes only: EXIF, shadow, landmark. AI geolocation is not offered — no button, no
         toggle, nowhere in this console (lib/geolocate.ts: AI_GEOLOCATION_ENABLED = false).
       </p>
@@ -207,12 +207,12 @@ export default function GeolocationPanel({
               {geolocation.longitude != null ? `, ${geolocation.longitude.toFixed(5)}` : " — LONGITUDE NOT ESTABLISHED"}{" "}
               <ClaimBadge strength={geolocation.claim_strength} />
             </p>
-            <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#8A8781]">
+            <p className="mt-1 font-mono text-[12px] leading-relaxed text-[#8A8781]">
               METHOD {geolocation.method.toUpperCase()} · CONF {(geolocation.confidence * 100).toFixed(0)}% ·{" "}
               {geolocation.evidence}
             </p>
             {geolocation.longitude == null && (
-              <p className="mt-1 font-mono text-[11px] text-[#E8A33D]">
+              <p className="mt-1 font-mono text-[12px] text-[#E8A33D]">
                 ! Shadow gives latitude only. The radius map needs a longitude too — confirm one via
                 EXIF or a sourced landmark before drawing.
               </p>

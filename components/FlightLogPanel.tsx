@@ -56,7 +56,7 @@ export default function FlightLogPanel({
           </button>
         )}
       </div>
-      {error && <p className="mt-2 font-mono text-[11px] text-[#E8A33D]">! {error}</p>}
+      {error && <p className="mt-2 font-mono text-[12px] text-[#E8A33D]">! {error}</p>}
       {!flightLog && !error && (
         <p className="mt-2">
           <EmptyNote>

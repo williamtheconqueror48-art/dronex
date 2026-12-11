@@ -16,7 +16,8 @@ Until then, the provenance the console relies on is:
   Every model row carries its own source_url + source_dataset + licence.
 - OCR engine (when wired): Tesseract.js, Apache-2.0.
 - Keyframe extraction (when wired): ffmpeg.wasm, MIT.
-- Detection runtime (when wired): onnxruntime-web, MIT.
+- Detection runtime: onnxruntime-node (MIT), server-side via POST /api/detect.
+  Only the selected keyframe is sent; the video stays on the device.
 
 No generative AI is used anywhere in the analysis pipeline.
 `;
@@ -39,17 +40,17 @@ export default function SourcesPanel() {
   return (
     <Panel title="11 // SOURCES & PROVENANCE">
       {text ? (
-        <pre className="whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#8A8781]">
+        <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-[#8A8781]">
           {text}
         </pre>
       ) : (
-        <pre className="whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#8A8781]">
+        <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-[#8A8781]">
           {FALLBACK_SOURCES}
         </pre>
       )}
-      <p className="mt-2 border-t border-[#262626] pt-2 font-mono text-[11px] leading-relaxed text-[#8A8781]">
-        MODEL + WEIGHTS PROVENANCE: detector is YOLOv11x by doguilmak, MIT licence. Weights are
-        loaded from public/models/ at runtime and are not part of this frontend bundle. Every number
+      <p className="mt-2 border-t border-[#262626] pt-2 font-mono text-[12px] leading-relaxed text-[#8A8781]">
+        MODEL + WEIGHTS PROVENANCE: detector is YOLOv11x by doguilmak, MIT licence. Weights live
+        in public/models/ and run on the server; the browser never downloads them. Every number
         in this console carries its source next to it; every claim carries a ClaimBadge.
       </p>
     </Panel>

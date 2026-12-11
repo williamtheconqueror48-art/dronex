@@ -10,8 +10,9 @@
   --color-amber: #e8a33d;
   --color-ok: #3fa66a;
   --color-line: #262626;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-dronex-serif), "Playfair Display", Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-sans: var(--font-dronex-serif), "Playfair Display", Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-serif: var(--font-dronex-serif), "Playfair Display", Georgia, "Times New Roman", "Noto Serif", serif;
 }
 
 html,
@@ -21,9 +22,14 @@ body {
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size: 13px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14px;
   line-height: 1.45;
+}
+
+h1, h2, h3 {
+  font-weight: 900;
 }
 
 .mono {
@@ -34,13 +40,15 @@ input,
 select,
 textarea,
 button {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
 }
 
 /* Leaflet dark overrides — keep the map instrument-like, OSM tiles only. */
 .leaflet-container {
   background: #050505;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: 11px;
 }
 .leaflet-control-attribution {
@@ -73,6 +81,7 @@ button {
   border: 1px solid #262626;
   border-radius: 2px;
   box-shadow: none;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: 11px;
 }

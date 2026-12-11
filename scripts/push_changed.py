@@ -45,6 +45,13 @@ def main() -> int:
     commit = api("GET", f"/repos/{REPO}/git/commits/{parent}")
     tree_entries = []
     for rel in paths:
+        if not (ROOT / rel).exists():
+            # Missing locally = delete from the tree (sha: null).
+            tree_entries.append(
+                {"path": rel, "mode": "100644", "type": "blob", "sha": None}
+            )
+            print(f"delete {rel}")
+            continue
         data = (ROOT / rel).read_bytes()
         blob = api(
             "POST",

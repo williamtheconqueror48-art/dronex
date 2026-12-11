@@ -15,7 +15,7 @@ const STYLE: Record<ClaimStrength, string> = {
 export default function ClaimBadge({ strength }: { strength: ClaimStrength }) {
   return (
     <span
-      className={`inline-block border px-1.5 py-px font-mono text-[10px] leading-4 tracking-wider ${STYLE[strength]}`}
+      className={`inline-block border px-1.5 py-px font-mono text-[11px] leading-4 tracking-wider ${STYLE[strength]}`}
       title={`Claim strength: ${strength}`}
     >
       {strength}
