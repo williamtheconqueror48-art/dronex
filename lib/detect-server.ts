@@ -335,3 +335,12 @@ export async function detectOnServer(
     image: { width: decoded.width, height: decoded.height },
   };
 }
+
+/** Load (and cache) the inference session without running detection.
+ *  The page fires this on load so the first RUN DETECTOR click does not
+ *  pay the cold-start cost (native runtime + 57.6 MB model load). */
+export async function warmDetector(origin: string | null): Promise<number> {
+  const started = Date.now();
+  await loadSession(origin);
+  return Date.now() - started;
+}

@@ -44,6 +44,9 @@ export default function ConsolePage() {
   const [flightLog, setFlightLog] = useState<FlightLogResult | null>(null);
 
   useEffect(() => {
+    // Warm the detector function in the background so the first
+    // RUN DETECTOR click does not pay the model cold-start cost.
+    fetch("/api/detect").catch(() => {});
     (async () => {
       try {
         const res = await fetch("/api/health");

@@ -12,7 +12,7 @@
 // YOLOv11x crashed phone browsers (tab OOM/kill). See lib/detect-server.ts.
 
 import { NextRequest, NextResponse } from 'next/server';
-import { detectOnServer } from '@/lib/detect-server';
+import { detectOnServer, warmDetector } from '@/lib/detect-server';
 
 export const runtime = 'nodejs';
 // Cold start loads the 57.6 MB INT8 model; CPU inference on a 194 GFLOP
@@ -84,5 +84,17 @@ export async function POST(req: NextRequest) {
       { error: `Detector failed: ${message}` },
       { status: isClientError ? 400 : 500 },
     );
+  }
+}
+
+// GET /api/detect — warm the serverless function (load the model session)
+// so the first detection click is not a cold start. No image, no storage.
+export async function GET(req: NextRequest) {
+  try {
+    const warmMs = await warmDetector(req.nextUrl.origin);
+    return NextResponse.json({ warm: true, warm_ms: warmMs });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ warm: false, error: message }, { status: 500 });
   }
 }

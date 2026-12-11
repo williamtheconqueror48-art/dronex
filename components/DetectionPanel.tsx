@@ -201,7 +201,7 @@ export default function DetectionPanel({
             <p className="mt-1 font-mono text-[12px] text-[#8A8781]">
               DETECTOR POST /api/detect — YOLOv11x, single class &ldquo;drone&rdquo;, threshold 0.30,
               runs on the DRONEX server. Only the selected keyframe is sent for detection; the
-              video stays on this device and nothing is stored unless you save a case.
+              video stays on this device and nothing is stored unless you save a case. Server detection takes roughly 15–20 seconds per keyframe.
             </p>
             {detectionError && (
               <p className="mt-1 font-mono text-[12px] text-[#E8A33D]">! {detectionError}</p>
